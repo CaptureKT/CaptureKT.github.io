@@ -10,7 +10,443 @@
 <atom:link href="https://capturekt.github.io/index.xml" rel="self" type="application/rss+xml"/>
 <description>A blog about sports and data</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Fri, 13 Nov 2026 06:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 06:00:00 GMT</lastBuildDate>
+<item>
+  <title>How good or bad is Rudy Gobert?</title>
+  <dc:creator>Keegan Timmins</dc:creator>
+  <link>https://capturekt.github.io/posts/rudy-gobert/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>Rudy Gobert has established himself as one of the best NBA defenders throughout his career. But basketball has two sides of the ball, and many people and fans criticize him for his lack of offensive ability. Many people see him as overpaid, overrated and simply not a good basketball player. He is often criticized for not showing up when it matters in the playoffs, the biggest moment in your career, and people see him as someone who shies away from the moment, not ever delivering in his 14 years. Watching the game, it can be hard to see what Gobert is impacting. His offense is limited and opposing teams often stay away from him in the paint. So what is Gobert doing every game to make him so highly paid? Is Rudy Gobert really as bad as people say, or do the advanced metrics tell a different story.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(tidyverse)</span>
+<span id="cb1-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(hoopR)</span>
+<span id="cb1-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(ggrepel)</span>
+<span id="cb1-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(ggbeeswarm)</span>
+<span id="cb1-5"></span>
+<span id="cb1-6"></span>
+<span id="cb1-7">gobert <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">read_csv</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"rudy_gobert.csv"</span>)</span>
+<span id="cb1-8"></span>
+<span id="cb1-9">reg <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> gobert <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-10">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(season_type <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Regular Season"</span>)</span>
+<span id="cb1-11"></span>
+<span id="cb1-12">post <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> gobert <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb1-13">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">filter</span>(season_type <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Playoffs"</span>)</span>
+<span id="cb1-14"></span>
+<span id="cb1-15"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>() <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-16">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_point</span>(</span>
+<span id="cb1-17">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> reg,</span>
+<span id="cb1-18">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(</span>
+<span id="cb1-19">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> o_rapm,</span>
+<span id="cb1-20">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> d_rapm,</span>
+<span id="cb1-21">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> rapm</span>
+<span id="cb1-22">    ),</span>
+<span id="cb1-23">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#236192"</span></span>
+<span id="cb1-24">  ) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-25">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_point</span>(</span>
+<span id="cb1-26">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> post,</span>
+<span id="cb1-27">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(</span>
+<span id="cb1-28">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> o_rapm,</span>
+<span id="cb1-29">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> d_rapm,</span>
+<span id="cb1-30">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> rapm</span>
+<span id="cb1-31">    ),</span>
+<span id="cb1-32">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#78BE20"</span></span>
+<span id="cb1-33">  ) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-34">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_hline</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">yintercept =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-35">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_vline</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xintercept =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-36">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_text_repel</span>(</span>
+<span id="cb1-37">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> reg,</span>
+<span id="cb1-38">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(</span>
+<span id="cb1-39">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> o_rapm,</span>
+<span id="cb1-40">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> d_rapm,</span>
+<span id="cb1-41">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> season</span>
+<span id="cb1-42">    ),</span>
+<span id="cb1-43">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"black"</span></span>
+<span id="cb1-44">  ) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-45">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_text_repel</span>(</span>
+<span id="cb1-46">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> post,</span>
+<span id="cb1-47">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(</span>
+<span id="cb1-48">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> o_rapm,</span>
+<span id="cb1-49">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> d_rapm,</span>
+<span id="cb1-50">      <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> season</span>
+<span id="cb1-51">    ),</span>
+<span id="cb1-52">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"black"</span></span>
+<span id="cb1-53">  ) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-54">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(</span>
+<span id="cb1-55">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Rudy Gobert defensive impact declines in the playoffs"</span>,</span>
+<span id="cb1-56">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">subtitle =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Gobert maintains a positive defensive impact in every regular season shown but struggles in the postseason."</span>,</span>
+<span id="cb1-57">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">caption =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Source: hoopR | By Keegan Timmins"</span>,</span>
+<span id="cb1-58">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Offensive Regularized Adjusted Plus-Minus"</span>,</span>
+<span id="cb1-59">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Defensive Regularized Adjusted Plus-Minus"</span>,</span>
+<span id="cb1-60">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Overall Impact(RAPM)"</span></span>
+<span id="cb1-61">  ) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-62">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme_minimal</span>() <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-63">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme</span>(</span>
+<span id="cb1-64">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">plot.title =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_text</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">face =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"bold"</span>),</span>
+<span id="cb1-65">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">axis.title =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_text</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>),</span>
+<span id="cb1-66">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">plot.subtitle =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_text</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>),</span>
+<span id="cb1-67">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">panel.grid.minor =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(),</span>
+<span id="cb1-68">    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">plot.title.position =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"plot"</span></span>
+<span id="cb1-69">  )</span></code></pre></div></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://capturekt.github.io/posts/rudy-gobert/index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<pre><code>  One of the biggest criticisms throughout Rudy Gobert’s career has been his inability to perform in the playoffs, which is true based on what we watch. Taking a deeper look into his regular season and post season metrics,  His Regularized Adjusted Plus-Minus(RAPM), which measures overall impact, has been everywhere. A league average player has a RAPM of about zero. Throughout his entire career in the regular season, Gobert has had a positive defensive impact which would make sense for a four time defensive player of the year. The postseason is where he struggles. Multiple times throughout his career Gober has had negative defensive and in some cases overall impact in the playoffs. His offense has never been strong, not being his main priority. He struggles to catch simple passes to his chest and the harder one passes, like lobs for dunks. The chart helps show why he is a four time defensive player of the year but it also supports the idea that he shies away when the moments are the biggest. 
+
+
+::: {.cell}
+
+:::
+
+
+::: {.cell}
+
+```{.r .cell-code}
+nerd &lt;- load_nba_player_impact(seasons = 2014:2026)
+
+players &lt;- c(
+  "Rudy Gobert",
+  "Nikola Jokić",
+  "Giannis Antetokounmpo",
+  "Anthony Davis",
+  "Joel Embiid",
+  "Karl-Anthony Towns",
+  "Draymond Green",
+  "Bam Adebayo",
+  "Domantas Sabonis",
+  "Brook Lopez",
+  "Naz Reid"
+)
+
+comparison &lt;- nerd |&gt;
+  filter(player_name %in% players) |&gt;
+  filter(season_type == "Regular Season")
+
+ggplot() +
+  geom_beeswarm(
+    data = comparison,
+    aes(
+      x = war,
+      y = reorder(player_name, war)
+    ),
+    color = "lightgrey"
+  ) +
+  geom_beeswarm(
+    data = reg,
+    aes(
+      x = war,
+      y = player_name
+    ),
+    color = "#236192"
+  ) +
+  labs(
+    title = "Gobert ranks among the NBA's most impactful big men",
+    subtitle = "Each circle represents a regular season, with players ranked by their average Wins Above Replacement.",
+    caption = "Source: hoopR | By Keegan Timmins",
+    x = "Wins Above Replacement",
+    y = ""
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(size = 20, face = "bold"),
+    axis.title = element_text(size = 8),
+    plot.subtitle = element_text(size = 10),
+    panel.grid.minor = element_blank(),
+    plot.title.position = "plot"
+  )</code></pre>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://capturekt.github.io/posts/rudy-gobert/index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<p>:::</p>
+<pre><code>  How does Gobert compare to the players he has guarded and been compared to during his time in the NBA? Wins Above Replacement(WAR) measures how many wins a player is estimated to contrite compared to a replacement level player. Looking at the selected players, Gober ranks fourth in average WAR, behind two MVP’s, Nikola Jokić and Giannis Antetokounmpo, and Draymond Green, who played next to the greatest shooting duo of all time. Gobert ranks ahead of some noticeable faces though, including Joel Embiid, Karl-Anthony Towns and Anthony Davis. One reason for that though, could be the fact that Gobert was never asked to carry a franchise like the other three have. Comparing Gobert to his former teammates, Towns and Naz Reid, Gobert provides more value than both in this metric. If fans look at basketball like a team sport, which is it, and not an individual, it would show that Rudy Gobert is a winning player that can help your team.
+
+
+
+::: {.cell}
+
+:::
+
+
+::: {.cell}
+
+```{.r .cell-code}
+wolves &lt;- read_csv("wolves_defense.csv")
+
+wolvesdef &lt;- wolves |&gt;
+  pivot_longer(
+    cols = 2:3,
+    names_to = "status",
+    values_to = "def_rating"
+  )
+
+ggplot() +
+  geom_bar(
+    data = wolvesdef,
+    aes(
+      x = season,
+      weight = def_rating,
+      fill = status
+    ), position = "dodge" #mw
+  ) +
+  scale_fill_manual(
+    values = c(
+      "on_court" = "#236192",
+      "off_court" = "#78BE20"
+    ),
+    name = "Gobert",
+    labels = c("Off Court", "On Court")
+  ) +
+  scale_y_continuous(
+    breaks = c(0, 25, 50, 75, 100, 105, 110, 115)
+  ) +
+  labs(
+    title = "Gobert improves Minnesota's defense while playing",
+    subtitle = "Minnesota has a better defensive rating with Gobert on the court in every season.",
+    caption = "Source: NBA.com | By Keegan Timmins",
+    x = "Season",
+    y = "Defensive Rating"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(size = 20, face = "bold"),
+    axis.title = element_text(size = 8),
+    plot.subtitle = element_text(size = 10),
+    panel.grid.minor = element_blank(),
+    plot.title.position = "plot"
+  )</code></pre>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://capturekt.github.io/posts/rudy-gobert/index_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<p>:::</p>
+<p>``` When people think about Rudy Gobert, all they can think about is his defense and impacts. When looking at the defensive ratings, a lower rating means the opposing team is scoring fewer points per 100 possessions. Minnesota has prided itself on defense allowing Anthony Edwards to carry the team offensively. In every season since Gobert was traded to Minnesota, the Wolves have performed better defensively with him on the court. Opposing teams have been more productive when Gobert is resting on the bench. During the 2025-26 season, Minnesota’s defensive rating was 7.9 points better with Gober on the court. Meaning that the opposing team scored almost eight more points while he was on the bench. Even as Gobert is in year 14 his defense has remained the focal point of his game. Minnesota so far this season has a rating that is 7.1 points better when he is on the court. Gobert has been the key paint beast for the Timberwolves defensively since joining the team.</p>
+<p>When looking at Rudy Gobert, you have to look at both sides of the basketball. Looking at the stats and metrics, Gobert has never been an offensive standout or his rising playoff performer. Offense has never been his primary responsibility, but if the Timberwolves want to make a deep playoff run, like in years past, they need Gobert to show up in the moment. Looking beyond the traditional points, rebound, assist metrics, Gobert’s defensive impact has been incredible. His ability to protect the paint and discourage opponents from attacking the rim makes him valuable. Whether Gobert is overrated, underrated or fairly rated will always be up for debate. Ultimately, that decision depends on what you value and want in a basketball player. One thing is for sure, four defensive player of the year awards speak for themselves.</p>
+
+
+
+ ]]></description>
+  <category>wins</category>
+  <category>nba</category>
+  <category>timberwolves</category>
+  <guid>https://capturekt.github.io/posts/rudy-gobert/</guid>
+  <pubDate>Fri, 04 Dec 2026 06:00:00 GMT</pubDate>
+  <media:content url="https://capturekt.github.io/posts/rudy-gobert/defense.png" medium="image" type="image/png" height="80" width="144"/>
+</item>
 <item>
   <title>Money talks in Major League Baseball</title>
   <dc:creator>Keegan Timmins</dc:creator>
