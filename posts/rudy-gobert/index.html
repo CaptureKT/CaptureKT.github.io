@@ -266,147 +266,134 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>One of the biggest criticisms throughout Rudy Gobert’s career has been his inability to perform in the playoffs, which is true based on what we watch. Taking a deeper look into his regular season and post season metrics, His Regularized Adjusted Plus-Minus(RAPM), which measures overall impact, has been everywhere. A league average player has a RAPM of about zero. Throughout his entire career in the regular season, Gobert has had a positive defensive impact which would make sense for a four time defensive player of the year. The postseason is where he struggles. Multiple times throughout his career Gober has had negative defensive and in some cases overall impact in the playoffs. His offense has never been strong, not being his main priority. He struggles to catch simple passes to his chest and the harder one passes, like lobs for dunks. The chart helps show why he is a four time defensive player of the year but it also supports the idea that he shies away when the moments are the biggest.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>nerd <span class="ot">&lt;-</span> <span class="fu">load_nba_player_impact</span>(<span class="at">seasons =</span> <span class="dv">2014</span><span class="sc">:</span><span class="dv">2026</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>players <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Rudy Gobert"</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Nikola Jokić"</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Giannis Antetokounmpo"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Anthony Davis"</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Joel Embiid"</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Karl-Anthony Towns"</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Draymond Green"</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Bam Adebayo"</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Domantas Sabonis"</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Brook Lopez"</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Naz Reid"</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>comparison <span class="ot">&lt;-</span> nerd <span class="sc">|&gt;</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(player_name <span class="sc">%in%</span> players) <span class="sc">|&gt;</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(season_type <span class="sc">==</span> <span class="st">"Regular Season"</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_beeswarm</span>(</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> comparison,</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> war,</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> <span class="fu">reorder</span>(player_name, war)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"lightgrey"</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_beeswarm</span>(</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> reg,</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> war,</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> player_name</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#236192"</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Gobert ranks among the NBA's most impactful big men"</span>,</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Each circle represents a regular season, with players ranked by their average Wins Above Replacement."</span>,</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: hoopR | By Keegan Timmins"</span>,</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Wins Above Replacement"</span>,</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">""</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>),</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>),</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title.position =</span> <span class="st">"plot"</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
 <p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<pre><code>  One of the biggest criticisms throughout Rudy Gobert’s career has been his inability to perform in the playoffs, which is true based on what we watch. Taking a deeper look into his regular season and post season metrics,  His Regularized Adjusted Plus-Minus(RAPM), which measures overall impact, has been everywhere. A league average player has a RAPM of about zero. Throughout his entire career in the regular season, Gobert has had a positive defensive impact which would make sense for a four time defensive player of the year. The postseason is where he struggles. Multiple times throughout his career Gober has had negative defensive and in some cases overall impact in the playoffs. His offense has never been strong, not being his main priority. He struggles to catch simple passes to his chest and the harder one passes, like lobs for dunks. The chart helps show why he is a four time defensive player of the year but it also supports the idea that he shies away when the moments are the biggest. 
-
-
-::: {.cell}
-
-:::
-
-
-::: {.cell}
-
-```{.r .cell-code}
-nerd &lt;- load_nba_player_impact(seasons = 2014:2026)
-
-players &lt;- c(
-  "Rudy Gobert",
-  "Nikola Jokić",
-  "Giannis Antetokounmpo",
-  "Anthony Davis",
-  "Joel Embiid",
-  "Karl-Anthony Towns",
-  "Draymond Green",
-  "Bam Adebayo",
-  "Domantas Sabonis",
-  "Brook Lopez",
-  "Naz Reid"
-)
-
-comparison &lt;- nerd |&gt;
-  filter(player_name %in% players) |&gt;
-  filter(season_type == "Regular Season")
-
-ggplot() +
-  geom_beeswarm(
-    data = comparison,
-    aes(
-      x = war,
-      y = reorder(player_name, war)
-    ),
-    color = "lightgrey"
-  ) +
-  geom_beeswarm(
-    data = reg,
-    aes(
-      x = war,
-      y = player_name
-    ),
-    color = "#236192"
-  ) +
-  labs(
-    title = "Gobert ranks among the NBA's most impactful big men",
-    subtitle = "Each circle represents a regular season, with players ranked by their average Wins Above Replacement.",
-    caption = "Source: hoopR | By Keegan Timmins",
-    x = "Wins Above Replacement",
-    y = ""
-  ) +
-  theme_minimal() +
-  theme(
-    plot.title = element_text(size = 20, face = "bold"),
-    axis.title = element_text(size = 8),
-    plot.subtitle = element_text(size = 10),
-    panel.grid.minor = element_blank(),
-    plot.title.position = "plot"
-  )</code></pre>
+<p>How does Gobert compare to the players he has guarded and been compared to during his time in the NBA? Wins Above Replacement(WAR) measures how many wins a player is estimated to contrite compared to a replacement level player. Looking at the selected players, Gober ranks fourth in average WAR, behind two MVP’s, Nikola Jokić and Giannis Antetokounmpo, and Draymond Green, who played next to the greatest shooting duo of all time. Gobert ranks ahead of some noticeable faces though, including Joel Embiid, Karl-Anthony Towns and Anthony Davis. One reason for that though, could be the fact that Gobert was never asked to carry a franchise like the other three have. Comparing Gobert to his former teammates, Towns and Naz Reid, Gobert provides more value than both in this metric. If fans look at basketball like a team sport, which is it, and not an individual, it would show that Rudy Gobert is a winning player that can help your team.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>wolves <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"wolves_defense.csv"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>wolvesdef <span class="ot">&lt;-</span> wolves <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"status"</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"def_rating"</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> wolvesdef,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> season,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>      <span class="at">weight =</span> def_rating,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">fill =</span> status</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    ), <span class="at">position =</span> <span class="st">"dodge"</span> <span class="co">#mw</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>      <span class="st">"on_court"</span> <span class="ot">=</span> <span class="st">"#236192"</span>,</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>      <span class="st">"off_court"</span> <span class="ot">=</span> <span class="st">"#78BE20"</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Gobert"</span>,</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Off Court"</span>, <span class="st">"On Court"</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">25</span>, <span class="dv">50</span>, <span class="dv">75</span>, <span class="dv">100</span>, <span class="dv">105</span>, <span class="dv">110</span>, <span class="dv">115</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Gobert improves Minnesota's defense while playing"</span>,</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Minnesota has a better defensive rating with Gobert on the court in every season."</span>,</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: NBA.com | By Keegan Timmins"</span>,</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Season"</span>,</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Defensive Rating"</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">20</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>),</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>),</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title.position =</span> <span class="st">"plot"</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
-<p>:::</p>
-<pre><code>  How does Gobert compare to the players he has guarded and been compared to during his time in the NBA? Wins Above Replacement(WAR) measures how many wins a player is estimated to contrite compared to a replacement level player. Looking at the selected players, Gober ranks fourth in average WAR, behind two MVP’s, Nikola Jokić and Giannis Antetokounmpo, and Draymond Green, who played next to the greatest shooting duo of all time. Gobert ranks ahead of some noticeable faces though, including Joel Embiid, Karl-Anthony Towns and Anthony Davis. One reason for that though, could be the fact that Gobert was never asked to carry a franchise like the other three have. Comparing Gobert to his former teammates, Towns and Naz Reid, Gobert provides more value than both in this metric. If fans look at basketball like a team sport, which is it, and not an individual, it would show that Rudy Gobert is a winning player that can help your team.
-
-
-
-::: {.cell}
-
-:::
-
-
-::: {.cell}
-
-```{.r .cell-code}
-wolves &lt;- read_csv("wolves_defense.csv")
-
-wolvesdef &lt;- wolves |&gt;
-  pivot_longer(
-    cols = 2:3,
-    names_to = "status",
-    values_to = "def_rating"
-  )
-
-ggplot() +
-  geom_bar(
-    data = wolvesdef,
-    aes(
-      x = season,
-      weight = def_rating,
-      fill = status
-    ), position = "dodge" #mw
-  ) +
-  scale_fill_manual(
-    values = c(
-      "on_court" = "#236192",
-      "off_court" = "#78BE20"
-    ),
-    name = "Gobert",
-    labels = c("Off Court", "On Court")
-  ) +
-  scale_y_continuous(
-    breaks = c(0, 25, 50, 75, 100, 105, 110, 115)
-  ) +
-  labs(
-    title = "Gobert improves Minnesota's defense while playing",
-    subtitle = "Minnesota has a better defensive rating with Gobert on the court in every season.",
-    caption = "Source: NBA.com | By Keegan Timmins",
-    x = "Season",
-    y = "Defensive Rating"
-  ) +
-  theme_minimal() +
-  theme(
-    plot.title = element_text(size = 20, face = "bold"),
-    axis.title = element_text(size = 8),
-    plot.subtitle = element_text(size = 10),
-    panel.grid.minor = element_blank(),
-    plot.title.position = "plot"
-  )</code></pre>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
 </div>
-</div>
-<p>:::</p>
-<p>``` When people think about Rudy Gobert, all they can think about is his defense and impacts. When looking at the defensive ratings, a lower rating means the opposing team is scoring fewer points per 100 possessions. Minnesota has prided itself on defense allowing Anthony Edwards to carry the team offensively. In every season since Gobert was traded to Minnesota, the Wolves have performed better defensively with him on the court. Opposing teams have been more productive when Gobert is resting on the bench. During the 2025-26 season, Minnesota’s defensive rating was 7.9 points better with Gober on the court. Meaning that the opposing team scored almost eight more points while he was on the bench. Even as Gobert is in year 14 his defense has remained the focal point of his game. Minnesota so far this season has a rating that is 7.1 points better when he is on the court. Gobert has been the key paint beast for the Timberwolves defensively since joining the team.</p>
+<p>When people think about Rudy Gobert, all they can think about is his defense and impacts. When looking at the defensive ratings, a lower rating means the opposing team is scoring fewer points per 100 possessions. Minnesota has prided itself on defense allowing Anthony Edwards to carry the team offensively. In every season since Gobert was traded to Minnesota, the Wolves have performed better defensively with him on the court. Opposing teams have been more productive when Gobert is resting on the bench. During the 2025-26 season, Minnesota’s defensive rating was 7.9 points better with Gober on the court. Meaning that the opposing team scored almost eight more points while he was on the bench. Even as Gobert is in year 14 his defense has remained the focal point of his game. Minnesota so far this season has a rating that is 7.1 points better when he is on the court. Gobert has been the key paint beast for the Timberwolves defensively since joining the team.</p>
 <p>When looking at Rudy Gobert, you have to look at both sides of the basketball. Looking at the stats and metrics, Gobert has never been an offensive standout or his rising playoff performer. Offense has never been his primary responsibility, but if the Timberwolves want to make a deep playoff run, like in years past, they need Gobert to show up in the moment. Looking beyond the traditional points, rebound, assist metrics, Gobert’s defensive impact has been incredible. His ability to protect the paint and discourage opponents from attacking the rim makes him valuable. Whether Gobert is overrated, underrated or fairly rated will always be up for debate. Ultimately, that decision depends on what you value and want in a basketball player. One thing is for sure, four defensive player of the year awards speak for themselves.</p>
 
 
